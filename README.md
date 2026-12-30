@@ -8,20 +8,9 @@
 
 ## Схема
 
-```mermaid
-flowchart LR
-    BTN[Кнопка спуска] -->|EXTI, WKUP| MCU
-    CAM[Камера OV5640] -->|DCMI, 8 бит| MCU
-    MCU -->|I2C1, XCLK| CAM
-    MCU <-->|OCTOSPI1, 4 бита| RAM[PSRAM, 8 МБ]
-    MCU <-->|SDMMC1, 4 бита| SD[microSD]
-    MCU -->|SPI2| EPD[E-paper]
-    GNSS[GNSS MAX-M10S] <-->|USART2, PPS| MCU
-    MCU -->|TIM4, ШИМ| BUZ[Зуммер]
-    USB[USB-C] <-->|USB FS| MCU
-    USB -->|5 В| BAT[Зарядка и аккумулятор]
-    MCU[STM32H7A3VGT6]
-```
+[![Структурная схема фотокамеры «Спутник»](docs/Спутник-Э1.svg)](docs/Спутник-Э1.svg)
+
+Схема описана в файле [docs/Спутник-Э1.yml](docs/Спутник-Э1.yml). Пересобрать её можно из корневого репозитория [sputnik](https://github.com/ivanpotylitcyn/sputnik#схема): там подключён генератор и лежит PDF в комплекте документов на изделие.
 
 ## Как работает камера
 
